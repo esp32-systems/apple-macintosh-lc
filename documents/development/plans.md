@@ -66,4 +66,12 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 10. Real programs, compared with MAME's `maclc`
 
+- [x] Five games, played a little by script
+- [x] 16 bit colour, and the chime, compared with MAME's
+
 ## 11. The rest of the documents, and the release
+
+- [x] The documents, the licence, and `build.yml`
+- [x] Tests that need no ROM, and one for the whole Mac
+- [ ] Tried on the board, and passed by the owner
+- [ ] On GitHub, built there, and released

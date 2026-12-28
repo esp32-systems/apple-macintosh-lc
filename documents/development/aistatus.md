@@ -51,8 +51,10 @@ The processor's own tests (`source/components/cpu68020/test`) : no failures, in 
 
 Turbo is up to 8 times. When frames are late it is less, so the clock and the sound are still right : asked for 8 at 16 times real speed, the PC ran at 16.00 with a turbo of 3 to 6. On the PC the Finder and the games are about 38 times real speed. Nearly all of that is the processor's instructions (`gprof`), and no chip or picture is worth changing. The processor's core is the Amiga's, with its handlers in internal RAM.
 
-For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
+The Windows version builds, and under Wine it draws the same picture as the Linux one.
+
+How to test it all is in `tests.md`, and what was tried is in `../validation.md`.
 
 ## Next
 
-Hearing the games ; its speed on the board.
+On the board, with the owner : does it start, its speed (`control.py cores`), and what turbo there is time for. Somebody has to listen to it. Then a floppy from a real Mac, and the release (`github.md`) : the repository isn't on GitHub yet, and `build.yml` has never been run there.

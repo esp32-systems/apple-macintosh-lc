@@ -107,8 +107,7 @@ static void _SetClock(void) {
     const time_t now = time(NULL);
     if (isSet || now < A_DATE) return;
     isSet = true;
-    struct tm t;
-    localtime_r(&now,&t);
+    const struct tm t = *localtime(&now);                                           // (Windows has no localtime_r)
     int64_t away = (t.tm_hour * 3600 + t.tm_min * 60 + t.tm_sec) - (now % 86400);   // Of here, from UTC
     if (away > 14 * 3600) away -= 86400;
     if (away < -12 * 3600) away += 86400;
