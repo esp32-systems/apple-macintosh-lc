@@ -24,7 +24,7 @@
 #include "sound_module.h"
 #include "storage_module.h"
 
-#define DIRECTORY       "/maclc"
+#define DIRECTORY       "/apple-macintosh-lc"
 #define FILE_NAME       DIRECTORY "/maclc.cfg"
 #define PRAM_NAME       DIRECTORY "/pram.bin"
 #define FILE_SIZE       (2048)                                                      // The most that is read

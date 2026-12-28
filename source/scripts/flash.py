@@ -17,8 +17,8 @@
 #
 import glob,os,shutil,subprocess,sys,tempfile
 
-REPOSITORY = "esp32-systems/macintosh-lc"
-NAME = "maclc-board"
+REPOSITORY = "esp32-systems/apple-macintosh-lc"
+NAME = "apple-macintosh-lc-board"
 
 def Esptool():
     found = shutil.which("esptool") or next(iter(glob.glob(os.path.expanduser("~/.platformio/penv/*/esptool*"))),None)

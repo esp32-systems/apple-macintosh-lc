@@ -35,9 +35,12 @@ SDKCONFIG = $(BUILDENVDIR)board/sdkconfig.p4
 #       library's CMakeLists.txt reads it from the environment.
 #
 DEBUGGERSETTING = $(if $(filter 1,$(CPU_DEBUGGER)),ON,OFF)
-LIBRARYSTATE = $(DEBUGGERSETTING) $(shell cd $(ROOTDIR)components ; (find . -name '*.[csS]' -o -name CMakeLists.txt -o -name idf_component.yml | sort ; cat CMakeLists.txt idf_component.yml) | md5sum)
+LIBRARYSTATE = $(DEBUGGERSETTING) $(PROJECT) $(shell cd $(ROOTDIR)components ; (find . -name '*.[csS]' -o -name CMakeLists.txt -o -name idf_component.yml | sort ; cat CMakeLists.txt idf_component.yml) | md5sum)
 
-PIOENV = APPNAME=$(APPNAME) CPU_DEBUGGER=$(DEBUGGERSETTING) PLATFORMIO_SRC_DIR=$(CURDIR) PLATFORMIO_BUILD_DIR=$(BOARDBUILD)
+#       What the program says it is, which the launcher shows : the application's name, if its Makefile has no PROJECT.
+#
+PROJECT ?= $(APPNAME)
+PIOENV = APPNAME=$(PROJECT) CPU_DEBUGGER=$(DEBUGGERSETTING) PLATFORMIO_SRC_DIR=$(CURDIR) PLATFORMIO_BUILD_DIR=$(BOARDBUILD)
 PIOPROJECT = -d $(BUILDENVDIR)board
 
 prepare:

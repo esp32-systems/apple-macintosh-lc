@@ -70,7 +70,7 @@ static bool _LoadROM(void) {                                                    
         if (ok) return true;
     }
     CTLSetWaiting(true);
-    if (!ROMLoad("maclc",roms,CTLUpdate) || !MACSetROM(roms->data,roms->size)) return false;
+    if (!ROMLoad("apple-macintosh-lc",roms,CTLUpdate) || !MACSetROM(roms->data,roms->size)) return false;
     ROMFree(roms);
     CTLSetWaiting(false);
     return true;

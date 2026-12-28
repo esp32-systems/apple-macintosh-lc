@@ -11,13 +11,13 @@
 #
 #       python3 getroms.py <directory> [to]
 #
-#       It goes by what is in each file, not its name, so any copy will do. The second is build/roms/maclc if not
-#       given, where the PC's emulator looks as well as in /roms/maclc on its storage. "control.py roms" sends it from
+#       It goes by what is in each file, not its name, so any copy will do. The second is build/roms/apple-macintosh-lc if not
+#       given, where the PC's emulator looks as well as in /roms/apple-macintosh-lc on its storage. "control.py roms" sends it from
 #       there to the SD card. See documents/roms.md.
 #
 import hashlib,os,sys
 
-TARGET = os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../build/roms/maclc")
+TARGET = os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../build/roms/apple-macintosh-lc")
 ROMS = {                                                                        # SHA-256 of each
     "350eacf0.rom":"129391cc72f84c2b321709cad8281e30a45e50b3cf6e7afe7434c4d32c7b9d5b",
 }

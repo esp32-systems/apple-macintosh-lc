@@ -20,7 +20,7 @@ from control import *
 
 NAME = "the Macintosh"
 GREETING = "MACCONTROL"
-ROMS = "maclc"
+ROMS = "apple-macintosh-lc"
 HAS = "sound network profile regs type mouse"
 FRAME_RATE = 15667200 / 260469   # 60.15 frames a second
 REGISTERS = ["D{0}".format(i) for i in range(8)] + ["A{0}".format(i) for i in range(8)] + ["PC","SR"]
