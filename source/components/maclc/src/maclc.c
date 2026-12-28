@@ -45,7 +45,7 @@ static uint8_t arielAddress,arielControl,arielKey,arielPart,arielColour[3];
 //
 // *******************************************************************************************
 
-int64_t MACTime(void) { return mac.cpuTime + ((mac.runsTo == 0) ? 0 : (cpu.given - CPUCyclesLeft()) / MACGetTurbo()); }
+int64_t MACTime(void) { return mac.cpuTime + ((mac.runsTo == 0) ? 0 : (cpu.given - CPUCyclesLeft()) / MACTurboNow()); }
 
 static void _Recalculate(void) {
     uint8_t *p = mac.pseudo;
@@ -82,7 +82,7 @@ static void _RunTo(int64_t end) {
         if (next > mac.cpuTime) {
             mac.runsTo = next;
             static int spare = 0;                                                   // Of its cycles, less than a real one
-            const int turbo = MACGetTurbo();
+            const int turbo = MACTurboNow();
             spare += CPUExecute((int)(next - mac.cpuTime) * turbo);
             mac.cpuTime += spare / turbo;spare %= turbo;mac.runsTo = 0;
         }
@@ -181,7 +181,7 @@ static void _WriteAriel(int reg,uint8_t d) {
 
 static uint8_t _ReadIO(uint32_t a) {
     switch ((a >> 13) & 0x1F) {
-        case 0x00 : { CPUTakeCycles(MAC_VIA_CYCLES * MACGetTurbo());const uint8_t v = VIARead(&mac.via,(a >> 9) & 15,VIATIME());MACLook();return v; }
+        case 0x00 : { CPUTakeCycles(MAC_VIA_CYCLES * MACTurboNow());const uint8_t v = VIARead(&mac.via,(a >> 9) & 15,VIATIME());MACLook();return v; }
         case 0x02 : return SCCRead((a >> 1) & 3);
         case 0x03 : case 0x09 : return SCSReadDMA();
         case 0x08 : return ((a >> 4) & 7) == 6 && (a & 0x200) ? SCSReadDMA() : SCSRead((a >> 4) & 7);
@@ -198,7 +198,7 @@ static void _WriteIO(uint32_t a,uint8_t d) {
     switch ((a >> 13) & 0x1F) {
         case 0x00 : {
             const int reg = (a >> 9) & 15;
-            CPUTakeCycles(MAC_VIA_CYCLES * MACGetTurbo());
+            CPUTakeCycles(MAC_VIA_CYCLES * MACTurboNow());
             VIAWrite(&mac.via,reg,d,VIATIME());
             if (reg == VIA_ORB || reg == VIA_DDRB) EGRPortB(mac.via.orB & mac.via.ddrB,MACTime());
             MACLook();

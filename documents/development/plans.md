@@ -18,7 +18,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 ## 3. The processor
 
 - [x] The 68020 in the LC's memory map : RAM, ROM, and the overlay at reset
-- [ ] Its own tests still pass
+- [x] Its own tests still pass
 - [ ] Its speed on the board, in that map
 
 **Done when** the board's speed is measured. The Mac's Finder doesn't stop the processor when it is idle, as Workbench does, so it is busy all the time. The owner is told what share of core 0 it takes.
@@ -60,6 +60,9 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 - [ ] Somebody has listened to it (it has only been measured)
 
 ## 9. Turbo
+
+- [x] 1 to 8 times, and less when there isn't time for it
+- [ ] What the board has time for
 
 ## 10. Real programs, compared with MAME's `maclc`
 

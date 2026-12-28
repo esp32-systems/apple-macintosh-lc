@@ -34,7 +34,7 @@
 //      PEEK <address> <n>          OK <data> : up to 4096 bytes of memory (not chips, which are 0)
 //      POKE <address> <data>       As the CPU would, so chips too
 //      RESET [1]                   As the three keys do, or 1 for as if it had been switched off
-//      TURBO [<n>]                 OK <n> : the CPU's speed, 1 to 8 times
+//      TURBO [<n>]                 OK <n> <now> : the CPU's speed, 1 to 8 times, and what there is time for now
 //      BUILD [<ram> [<monitor>]]   OK and both : megabytes, and 2 for 512 x 384 or 6 for 640 x 480. From the next cold reset
 //      TYPE <text>                 Type it, as if on its keyboard
 //      DRIVE <drive> [<name>]      OK <name> : a hard disk, 0 to 6, or put one in, or - for none. It is seen at the next reset
@@ -364,7 +364,7 @@ static void _Build(void) {
 static void _Turbo(void) {
     uint32_t n;
     if (_Number(1,&n)) MACSetTurbo(n);
-    _Reply("OK");_AddText(" %X",MACGetTurbo());
+    _Reply("OK");_AddText(" %X",MACGetTurbo());_AddText(" %X",MACTurboNow());
 }
 
 /**

@@ -161,7 +161,7 @@ static int _Transfer(int disk,uint32_t request,uint32_t entry,bool isFirst) {
     else { if (!_File(d,block,count,buffer,false)) return ERR_READ;MACCopyTo(at,buffer,size); }
     CPUWrite(request + IO_DONE,done + size,4);
     CPUWrite(entry + DCE_POSITION,(block + count) * DSK_BLOCK,4);
-    CPUTakeCycles(size * 4 * MACGetTurbo());
+    CPUTakeCycles(size * 4 * MACTurboNow());
     return (left == (uint32_t)size) ? 0 : 1;
 }
 

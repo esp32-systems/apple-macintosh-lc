@@ -47,6 +47,10 @@ Floppies : blank images were formatted by the Mac as 800K, 1.44M and DOS 720K, o
 
 The debugger's screen and each of its keys (it is the Amiga's).
 
+The processor's own tests (`source/components/cpu68020/test`) : no failures, in 3.3 million of the 68020's instructions and 770,000 of the 68000's, against Musashi.
+
+Turbo is up to 8 times. When frames are late it is less, so the clock and the sound are still right : asked for 8 at 16 times real speed, the PC ran at 16.00 with a turbo of 3 to 6. On the PC the Finder and the games are about 38 times real speed. Nearly all of that is the processor's instructions (`gprof`), and no chip or picture is worth changing. The processor's core is the Amiga's, with its handlers in internal RAM.
+
 For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
 
 ## Next

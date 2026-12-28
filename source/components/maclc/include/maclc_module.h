@@ -49,6 +49,7 @@ void MACSetSpeed(int times);                                                    
 int MACGetSpeed(void);
 void MACSetTurbo(int times);                                                        // The CPU's speed only, 1 to 8
 int MACGetTurbo(void);
+int MACTurboNow(void);                                                              // Less than that if there isn't time for it
 void MACPause(bool on);
 bool MACIsPaused(void);
 void MACRunFrames(uint32_t frames);

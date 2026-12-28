@@ -35,7 +35,8 @@ def ResetCommand(link,storage,words,args):
 
 @Command("turbo [n]","the CPU's speed, 1 to 8 times",words = (0,1))
 def TurboCommand(link,storage,words,args):
-    print("The CPU : {0} times".format(int(link.Command("TURBO",*words),16)))
+    wanted,now = [ int(n,16) for n in link.Command("TURBO",*words).split() ]
+    print("The CPU : {0} times".format(wanted) + (", but there is only time for {0}".format(now) if now != wanted else ""))
 
 @Command("dis [address] [count]","disassemble (default : from the PC)","memory",words = (0,2))
 def DisCommand(link,storage,words,args):
