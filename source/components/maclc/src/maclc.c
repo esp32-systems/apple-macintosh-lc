@@ -107,7 +107,7 @@ void MACRunFrame(void) {
     VIASetControlLine(&mac.via,VIA_CA1,true,VIATIME());MACLook();
     ASCRun(mac.cpuTime);
     ADBFrame();
-    if (++mac.frames % 60 == 0) EGRSecond(mac.cpuTime); else EGRRun(mac.cpuTime,VIATIME());
+    if (++mac.frames % 60 == 0) EGRSecond(mac.cpuTime); else EGRPoll(mac.cpuTime);
 }
 
 // *******************************************************************************************

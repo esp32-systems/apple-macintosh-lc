@@ -12,7 +12,8 @@
 //      In the runtime, options can be given : help.txt has them.
 //
 //          -do <list>          What to do, and when : <frame>:<what>, comma separated. key<USB code in hex> for 6 frames ; down<code>
-//                              and up<code> ; m<x>/<y> moves the mouse ; click ; press ; let (go) ; host<code>, one of the emulator's ;
+//                              and up<code> ; m<x>/<y> moves the mouse ; at<x>/<y> puts the
+//                              pointer there (it is quickened, moved) ; click ; press ; let (go) ; host<code>, one of the emulator's ;
 //                              reset
 //
 
@@ -146,6 +147,10 @@ static void _Do(const char *what,bool isDown) {
     if (strcmp(what,"press") == 0) ADBSetButton(true);
     if (strcmp(what,"let") == 0) ADBSetButton(false);
     if (strcmp(what,"reset") == 0) MACReset(false);
+    if (strncmp(what,"at",2) == 0 && strchr(what,'/') != NULL) {                    // The Mac's own : MTemp, RawMouse, and CrsrNew
+        const uint32_t at = (atoi(strchr(what,'/') + 1) << 16) | atoi(what + 2);
+        CPUWrite(0x828,at,4);CPUWrite(0x82C,at,4);CPUWrite(0x8CE,0xFF,1);
+    }
     if (what[0] == 'm' && strchr(what,'/') != NULL) ADBMoveMouse(atoi(what + 1),atoi(strchr(what,'/') + 1));
 }
 

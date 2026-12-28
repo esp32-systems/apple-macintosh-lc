@@ -25,7 +25,7 @@ static uint32_t playedOut;
 static int64_t _Samples(int64_t now) { return now * MAC_SOUND_RATE / MAC_CLOCK; }
 static void _Line(void) { MACSetLine(0x10,in - out < HALF); }
 
-void ASCReset(void) { in = out = 0;memset(regs,0,sizeof(regs));done = _Samples(MACTime()); }
+void ASCReset(void) { in = out = 0;memset(regs,0,sizeof(regs));memset(fifo,0x80,sizeof(fifo));done = _Samples(MACTime()); }
 
 void ASCRun(int64_t now) {
     const int64_t to = _Samples(now);

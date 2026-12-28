@@ -125,6 +125,8 @@ static void _LookForNews(int64_t now) {
     _Ask(now);
 }
 
+void EGRPoll(int64_t now) { if (due == EGR_NEVER) _LookForNews(now); }
+
 void EGRSecond(int64_t now) {
     seconds++;
     if (secondMode != 0) tickWaits = true;

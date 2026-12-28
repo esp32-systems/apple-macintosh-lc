@@ -27,6 +27,7 @@ void EGRPortB(uint8_t value,int64_t now);                                       
 bool EGRIsAsking(void);                                                             // Port B, bit 3 is 0
 int64_t EGRNext(void);                                                              // When it next does something
 void EGRRun(int64_t now,uint64_t viaTime);                                          // Do it
+void EGRPoll(int64_t now);                                                          // Has the keyboard or mouse something new ? Often
 void EGRSecond(int64_t now);                                                        // Once a second
 uint8_t *EGRGetPRAM(void);
 bool EGRWantsReset(void);                                                           // The Mac has asked for a restart (once)

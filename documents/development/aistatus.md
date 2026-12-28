@@ -21,8 +21,13 @@ ROMs are in `build/roms/maclc` (and `egret`, for MAME), and System 7.5 in `disks
 - The ROM looks for a coprocessor with `MOVES` in function code 7. That has to be a bus error, or System 7.5 stops with "floating point coprocessor not installed".
 - AppleTalk only sends when the serial chip's hunt bit is on (register 0, bit 4). Without it, starting stops early in the progress bar.
 - `System7.5.dsk` is a volume by itself, with no partitions and no driver. `disk.c` puts 96 blocks before it, with both. Its driver is `disk/driver/driver.s`.
+- The Egret has to look for the mouse and keyboard every frame. It was once a second, which lost quick clicks and made the pointer jump.
 - clang's 68000 assembler never finishes if it is given a branch to choose the size of, or padding of an odd number of bytes.
+
+## Seen working on the PC
+
+The chime, menus and submenus, 256 colours (Monitors), the Calculator, Jigsaw Puzzle, and the disk's window. For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
 
 ## Next
 
-Sound (written, not heard), colours (only black and white has been seen), the debugger, floppies, a program run from the disk, then its speed on the board.
+The games on the disk (Dark Castle, Maelstrom, Falcon, Rescue!, Oregon Trail) and their sound, 512 x 384 in 16 bit colour, the debugger, floppies, then its speed on the board.
