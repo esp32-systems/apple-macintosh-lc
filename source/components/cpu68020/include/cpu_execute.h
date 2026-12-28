@@ -67,6 +67,7 @@ uint32_t cpuFullIndex(uint32_t base,uint32_t extension);                        
 //
 // *******************************************************************************************
 
+void cpuNoCoprocessor(uint32_t address,bool isWrite);
 #ifdef CPU_68000
 #define LONGS               (2)                                                     // How many times it uses the bus for one
 #else

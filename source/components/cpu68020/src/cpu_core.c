@@ -22,6 +22,7 @@ void cpuReturn(void);
 void cpuResetDevices(void);
 void cpuDivideLong(uint32_t extension,uint32_t divisor);
 bool cpuGetControl(int n,uint32_t *value);
+void cpuNoCoprocessor(uint32_t address,bool isWrite);
 bool cpuSetControl(int n,uint32_t value);
 
 #ifdef RUNTIME
@@ -73,6 +74,11 @@ static uint32_t _Fault(uint32_t a,bool isWrite) {
     CPUAttention();
     return 0;
 }
+
+//
+//      MOVES with function code 7 is for a coprocessor. There isn't one, so nothing answers : the Mac's ROM looks for one that way.
+//
+void cpuNoCoprocessor(uint32_t address,bool isWrite) { _Fault(address,isWrite); }
 
 uint32_t QUICK cpuRead8(uint32_t a) {
     if (UNLIKELY(a & cpu.noBus)) return _Fault(a,false);

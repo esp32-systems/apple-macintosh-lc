@@ -16,12 +16,14 @@
 //      A00000  ROM                                             F16000  SWIM, the floppy
 //      F00000  VIA                                             F24000  Ariel, the palette
 //      F04000  SCC, the serial ports                           F26000  The pseudo-VIA
-//      80000000 up : expansion slots. Nothing is there         F40000  Video RAM
+//      80000000 up : expansion slots. Nothing is there         F28000  The emulator's disk driver (not a real one's)
+//                                                              F40000  Video RAM
 //
 
 #include <stdlib.h>
 #include "maclc_module.h"
 #include "egret_module.h"
+#include "disk_module.h"
 #ifndef RUNTIME
 #include "esp_heap_caps.h"
 #endif
@@ -178,6 +180,7 @@ static uint8_t _ReadIO(uint32_t a) {
         case 0x0B : CPUTakeCycles(5);return SWMRead((a >> 9) & 15);
         case 0x12 : return _ReadAriel(a & 3);
         case 0x13 : return _ReadPseudo(a & 0x1F);
+        case 0x14 : return DSKReadPort(a & 15);                                     // (Not a real one's)
         default   : return 0;
     }
 }
@@ -199,9 +202,25 @@ static void _WriteIO(uint32_t a,uint8_t d) {
         case 0x0B : CPUTakeCycles(5);SWMWrite((a >> 9) & 15,d);break;
         case 0x12 : _WriteAriel(a & 3,d);break;
         case 0x13 : _WritePseudo(a & 0x1F,d);break;
+        case 0x14 : DSKWritePort(a & 15,d);break;
         default   : break;
     }
 }
+
+//
+//      For the disk driver : bytes in the Mac's order, to and from its RAM.
+//
+void MACCopyTo(uint32_t a,const uint8_t *from,int size) {
+    for (;size > 0;) {
+        a &= CPU_ADDRESS;
+        int n = 0x10000 - (a & 0xFFFF);
+        if (n > size) n = size;
+        uint8_t *p = (a < cpu.limit) ? cpu.chip + (a & 0xFF0000) : cpu.writePage[a >> 16];
+        if (p != NULL) for (int i = 0,to = a & 0xFFFF;i < n;i++,to++) p[to ^ 1] = from[i];
+        a += n;from += n;size -= n;
+    }
+}
+void MACCopyFrom(uint8_t *to,uint32_t a,int size) { for (;size > 0;size--) *to++ = CPURead(a++,1); }
 
 //
 //      Chips on one half of the bus are asked once for a word : its top byte is theirs. The rest are bytes.

@@ -702,7 +702,8 @@ def genmisc():
         for dst in MEMALT:
             dm,df = eafield(dst)
             add("MOVES."+size,cid("MOVES",size,dst),[(bits | dm,df)],["PRIVILEGED();","ext = F16();"] + address(dst,"ry",size) +
-                ["if (ext & 0x800) {{ src = c->r[ext >> 12];{0} }}".format(wr(size,"ea","src")),
+                ["if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }",
+                 "if (ext & 0x800) {{ src = c->r[ext >> 12];{0} }}".format(wr(size,"ea","src")),
                  "else {{ src = {0};if (ext & 0x8000) c->r[ext >> 12] = {1}; else {2} = src; }}".format(rd(size,"ea"),signextend(size,"src"),dreg(size,"ext >> 12"))],
                 7 + EACYCLES[dst],1 + words(dst,size),"moves.{0} %Km%rR,%E{0}".format(size),slow = True)
     add("PACK","_PACK_D",[(0x8140,0x0E07)],["src = DREG16(ry) + F16();","DREG8(rx) = ((src >> 4) & 0xF0) | (src & 0x0F);"],6,1,"pack %Dy,%Dx,%Iw")

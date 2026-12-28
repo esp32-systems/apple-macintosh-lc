@@ -21920,6 +21920,7 @@ static RARE void _MOVES_b_AI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry);
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(11,2,0);
@@ -21933,6 +21934,7 @@ static RARE void _MOVES_b_PI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry);AREG(ry) = ea + BSTEP(ry);
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(11,2,0);
@@ -21946,6 +21948,7 @@ static RARE void _MOVES_b_PD(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry) - BSTEP(ry);AREG(ry) = ea;
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(12,2,0);
@@ -21959,6 +21962,7 @@ static RARE void _MOVES_b_DI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry) + (uint32_t)(int32_t)(int16_t)F16();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(12,3,0);
@@ -21972,6 +21976,7 @@ static RARE void _MOVES_b_IX(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = INDEX(AREG(ry));
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(12,3,0);
@@ -21984,6 +21989,7 @@ static RARE void _MOVES_b_AW(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = (uint32_t)(int32_t)(int16_t)F16();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(11,3,0);
@@ -21996,6 +22002,7 @@ static RARE void _MOVES_b_AL(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = F32();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR8(ea,src); }
     else { src = RD8(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int8_t)(src); else DREG8(ext >> 12) = src; }
     NEXT(12,4,0);
@@ -22009,6 +22016,7 @@ static RARE void _MOVES_w_AI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry);
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(11,2,0);
@@ -22022,6 +22030,7 @@ static RARE void _MOVES_w_PI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry);AREG(ry) = ea + 2;
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(11,2,0);
@@ -22035,6 +22044,7 @@ static RARE void _MOVES_w_PD(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry) - 2;AREG(ry) = ea;
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(12,2,0);
@@ -22048,6 +22058,7 @@ static RARE void _MOVES_w_DI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry) + (uint32_t)(int32_t)(int16_t)F16();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(12,3,0);
@@ -22061,6 +22072,7 @@ static RARE void _MOVES_w_IX(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = INDEX(AREG(ry));
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(12,3,0);
@@ -22073,6 +22085,7 @@ static RARE void _MOVES_w_AW(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = (uint32_t)(int32_t)(int16_t)F16();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(11,3,0);
@@ -22085,6 +22098,7 @@ static RARE void _MOVES_w_AL(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = F32();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR16(ea,src); }
     else { src = RD16(ea);if (ext & 0x8000) c->r[ext >> 12] = (uint32_t)(int32_t)(int16_t)(src); else DREG16(ext >> 12) = src; }
     NEXT(12,4,0);
@@ -22098,6 +22112,7 @@ static RARE void _MOVES_l_AI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry);
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(11,2,0);
@@ -22111,6 +22126,7 @@ static RARE void _MOVES_l_PI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry);AREG(ry) = ea + 4;
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(11,2,0);
@@ -22124,6 +22140,7 @@ static RARE void _MOVES_l_PD(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry) - 4;AREG(ry) = ea;
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(12,2,0);
@@ -22137,6 +22154,7 @@ static RARE void _MOVES_l_DI(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = AREG(ry) + (uint32_t)(int32_t)(int16_t)F16();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(12,3,0);
@@ -22150,6 +22168,7 @@ static RARE void _MOVES_l_IX(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = INDEX(AREG(ry));
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(12,3,0);
@@ -22162,6 +22181,7 @@ static RARE void _MOVES_l_AW(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = (uint32_t)(int32_t)(int16_t)F16();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(11,3,0);
@@ -22174,6 +22194,7 @@ static RARE void _MOVES_l_AL(uint32_t op,CPUSTATE *c,const uint16_t *pc,int32_t 
     PRIVILEGED();
     ext = F16();
     ea = F32();
+    if (((ext & 0x800) ? c->dfc : c->sfc) == 7) { c->cyc = cyc;cpuNoCoprocessor(ea,(ext & 0x800) != 0);cyc = c->cyc;LEAVE(); }
     if (ext & 0x800) { src = c->r[ext >> 12];WR32(ea,src); }
     else { src = RD32(ea);if (ext & 0x8000) c->r[ext >> 12] = (src); else DREG(ext >> 12) = src; }
     NEXT(12,4,0);

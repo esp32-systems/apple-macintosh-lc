@@ -49,6 +49,9 @@ int64_t MACTime(void);                                                          
 void MACLook(void);                                                                 // Something is due sooner, or an interrupt has changed
 void MACSetLine(uint8_t mask,bool on);                                              // The pseudo-VIA's flags : 8 SCSI, 1 its DRQ, $10 sound
 
+void MACCopyTo(uint32_t a,const uint8_t *from,int size);                            // The Mac's memory
+void MACCopyFrom(uint8_t *to,uint32_t a,int size);
+
 int MACWidth(void);
 int MACHeight(void);
 void MACDrawLine(int y,uint8_t *bgr);                                               // MACWidth() pixels
@@ -70,9 +73,3 @@ void SCCWrite(int reg,uint8_t d);
 void SWMReset(void);
 uint8_t SWMRead(int reg);
 void SWMWrite(int reg,uint8_t d);
-
-void SCSReset(void);
-uint8_t SCSRead(int reg);
-void SCSWrite(int reg,uint8_t d);
-uint8_t SCSReadDMA(void);
-void SCSWriteDMA(uint8_t d);
