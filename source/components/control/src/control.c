@@ -38,6 +38,7 @@
 //      BUILD [<ram> [<monitor>]]   OK and both : megabytes, and 2 for 512 x 384 or 6 for 640 x 480. From the next cold reset
 //      TYPE <text>                 Type it, as if on its keyboard
 //      DRIVE <drive> [<name>]      OK <name> : a hard disk, 0 to 6, or put one in, or - for none. It is seen at the next reset
+//      FLOPPY [<name>]             OK <name> : what is in the floppy drive, or put one in, or - for none
 //      PAUSE, RESUME               Stop and start it
 //      RUN <frames>                Run that many frames, then pause
 //      SPEED [n]                   OK <n> : times real speed, 0 flat out
@@ -420,6 +421,13 @@ static void _Drive(void) {
     _AddHex((const uint8_t *)DSKGetName(drive),strlen(DSKGetName(drive)));
 }
 
+static void _Floppy(void) {
+    char name[FS_MAXFILENAMESIZE+1];
+    if (argumentCount > 1 && (!_Name(1,name) || !FLPInsert((strcmp(name,"-") == 0) ? NULL : name))) { _Error("open",0);return; }
+    _Reply("OK ");
+    _AddHex((const uint8_t *)FLPGetName(),strlen(FLPGetName()));
+}
+
 static void _Statistics(void) {
     const MACSTATISTICS *s = MACGetStatistics();
     snprintf(reply,LINE_SIZE,"OK %llX %llX %llX %X %X %X",(unsigned long long)COMClockMicroseconds(),
@@ -524,6 +532,7 @@ static void _Execute(void) {
     else if (strcmp(word,"MOUSE") == 0) _Mouse();
     else if (strcmp(word,"RESET") == 0) _Reset();
     else if (strcmp(word,"DRIVE") == 0) _Drive();
+    else if (strcmp(word,"FLOPPY") == 0) _Floppy();
     else if (strcmp(word,"PAUSE") == 0) { MACPause(true);MACDrawNextFrame();_Reply("OK"); }
     else if (strcmp(word,"RESUME") == 0) { MACPause(false);_Reply("OK"); }
     else if (strcmp(word,"RUN") == 0) _Run();

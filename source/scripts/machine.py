@@ -56,3 +56,7 @@ def DriveCommand(link,storage,words,args):
     for drive in [ int(words[0]) ] if words else range(7):
         name = link.Command("DRIVE","{0:X}".format(drive),*[ Name(w) for w in words[1:] ],timeout = 60)
         print("Hard disk {0} : {1}".format(drive,bytes.fromhex(name).decode("utf-8") or "none"))
+
+@Command("floppy [file]","the floppy drive : what is in it, or put one in, or - for none","media",words = (0,1))
+def FloppyCommand(link,storage,words,args):
+    print("Floppy : " + (bytes.fromhex(link.Command("FLOPPY",*[ Name(w) for w in words ],timeout = 60)).decode("utf-8") or "none"))

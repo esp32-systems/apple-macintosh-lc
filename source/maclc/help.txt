@@ -1,4 +1,5 @@
   -disk0 ... -disk6 <file>  a hard disk, on the storage : the whole of one, or a volume by itself
+  -floppy <file>     a floppy disk, on the storage : 400K, 720K, 800K or 1.44M
   -rom <file>        the ROM (from the PC, not the storage)
   -ram <n>           megabytes : 2, 4, 6 or 10
   -monitor <n>       512 for 512 x 384, or 640 for 640 x 480

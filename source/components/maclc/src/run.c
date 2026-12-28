@@ -70,7 +70,7 @@ bool MACUpdate(void) {
     if (draw) { lastDrawn = now;statistics.drawn++; }
     MACRunFrame();
     if (draw) VIDDraw();
-    if (DSKIsBusy()) STGLoading();                                                  // Flash the LED
+    if (DSKIsBusy() | FLPIsBusy()) STGLoading();                                                  // Flash the LED
     framesSince++;statistics.frames++;
     statistics.busy += COMClockMicroseconds() - now;
     if (framesLeft != 0) framesLeft--;

@@ -84,6 +84,7 @@ static void _Options(void) {
         #endif
         if (value == NULL) continue;
         if (strncmp(option,"-disk",5) == 0 && option[5] >= '0' && option[5] < '0' + DSK_DISKS && !DSKInsert(option[5] - '0',value)) LOG("%s can't be used as a disk",value);
+        if (strcmp(option,"-floppy") == 0 && !FLPInsert(value)) LOG("%s can't be used as a floppy disk",value);
         if (strcmp(option,"-ram") == 0 && !MACSetRAM(atoi(value))) LOG("It can have 2, 4, 6 or 10M");
         if (strcmp(option,"-monitor") == 0) MACSetMonitor(atoi(value) == 512 ? 2 : 6);
         if (strcmp(option,"-speed") == 0) MACSetSpeed(atoi(value));
@@ -256,7 +257,7 @@ int MAINPROGRAM(void) {
         if (enough) break;
         COMUpdate();
     }
-    DSKFlush();
+    DSKFlush();FLPFlush();
     if (pictureFile != NULL && every == 0 && !_SavePicture(pictureFile)) return 1;
     return 0;
 }

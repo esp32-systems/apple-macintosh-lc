@@ -125,6 +125,7 @@ static void _Disk(int n,char *buffer,int size) {
     if (!DSKIsThere(n)) { snprintf(buffer,size,"None");return; }
     _Shorten(buffer,_Last(DSKGetName(n)),COLUMNS - VALUE_COLUMN);
 }
+static void _Floppy(char *buffer,int size) { if (FLPIsThere()) _Shorten(buffer,_Last(FLPGetName()),COLUMNS - VALUE_COLUMN); else snprintf(buffer,size,"None"); }
 static void _Disk0(char *buffer,int size) { _Disk(0,buffer,size); }
 static void _Disk1(char *buffer,int size) { _Disk(1,buffer,size); }
 static void _Disk2(char *buffer,int size) { _Disk(2,buffer,size); }
@@ -152,13 +153,16 @@ static void _ChangeSpeed(int direction) { MACSetSpeed(MACGetSpeed() == 1 ? 0 : 1
 
 static void _Volume(char *buffer,int size) { snprintf(buffer,size,"%d%%",SETGetVolume()); }
 static void _ChangeVolume(int direction) { SETSetVolume((SETGetVolume() / 10 * 10 + direction * 10 + 110) % 110); }
+#define FLOPPY          (DSK_DISKS)                                                 // As which disk
 static void _Browse(int what);
+static void _BrowseFloppy(void) { if (FLPIsThere()) _Say("Put this one away on the Mac first"); else _Browse(FLOPPY); }
 static void _Browse0(void) { _Browse(0); }
 static void _Browse1(void) { _Browse(1); }
 static void _Browse2(void) { _Browse(2); }
 static void _Browse3(void) { _Browse(3); }
 
 static const ITEM items[] = {
+    { "Floppy",_Floppy,NULL,_BrowseFloppy },
     { "Hard disk 0",_Disk0,NULL,_Browse0 },
     { "Hard disk 1",_Disk1,NULL,_Browse1 },
     { "Hard disk 2",_Disk2,NULL,_Browse2 },
@@ -177,7 +181,7 @@ static const ITEM items[] = {
 
 #define ITEMS           ((int)(sizeof(items) / sizeof(ITEM)))
 
-#define DISKS_SHOWN     (4)                                                         // First in the list
+#define DISKS_SHOWN     (5)                                                         // First in the list
 
 // *******************************************************************************************
 //
@@ -186,9 +190,11 @@ static const ITEM items[] = {
 // *******************************************************************************************
 
 //
-//      It lists the directories and the disks, and "(no disk)". The Mac only looks for disks when it starts.
+//      It lists the directories and the disks, and "(no disk)". The Mac only looks for hard disks when it starts, but sees a
+//      floppy at once. Only what could be a floppy is listed for that.
 //
 #define NO_DISK         "(no disk)"
+#define MOST_FLOPPY     (1600000)
 
 static int _Compare(const void *a,const void *b) {
     const ENTRY *ea = a,*eb = b;
@@ -196,12 +202,12 @@ static int _Compare(const void *a,const void *b) {
     return strcasecmp(ea->name,eb->name);
 }
 
-static const char *_Where(int what) { return DSKGetName(what); }
+static const char *_Where(int what) { return (what == FLOPPY) ? FLPGetName() : DSKGetName(what); }
 
-static bool _IsWanted(const char *name) {
-    static const char *types[] = { ".dsk",".img",".hda",".hdv",".image",NULL };
+static bool _IsWanted(const char *name,uint32_t size) {
+    static const char *types[] = { ".dsk",".img",".hda",".hdv",".image",".dc42",NULL };
     const char *type = strrchr(name,'.');
-    if (type == NULL) return false;
+    if (type == NULL || (browsingFor == FLOPPY && size > MOST_FLOPPY)) return false;
     for (const char **t = types;*t != NULL;t++) if (strcasecmp(type,*t) == 0) return true;
     return false;
 }
@@ -222,7 +228,7 @@ static void _ReadDirectory(void) {
     int32_t e;
     while (entryCount < MAX_ENTRIES && ((e = FSReadDirectory(h,&info)) == 0 || e == FSERR_BADNAME)) {
         if (e != 0 || info.name[0] == '.' || info.isHidden) continue;
-        if (info.isDirectory || _IsWanted(info.name)) _AddEntry(info.name,info.isDirectory);
+        if (info.isDirectory || _IsWanted(info.name,info.size)) _AddEntry(info.name,info.isDirectory);
     }
     FSCloseDirectory(h);
     qsort(entries + first,entryCount - first,sizeof(ENTRY),_Compare);
@@ -272,6 +278,10 @@ static void _ChooseEntry(void) {
     if (e->isDirectory) { strcpy(directory,name);_ReadDirectory();return; }         // Into one
     const bool isNone = strcmp(e->name,NO_DISK) == 0;
     for (int i = 0;i < DSK_DISKS && !isNone;i++) if (i != browsingFor && strcasecmp(DSKGetName(i),name) == 0) { _Say("That is hard disk %d already",i);return; }
+    if (browsingFor == FLOPPY) {                                                    // It isn't in the settings
+        if (!FLPInsert(isNone ? NULL : name)) _Say("It isn't a floppy disk's image"); else browsing = false;
+        return;
+    }
     if (!DSKInsert(browsingFor,isNone ? NULL : name)) { _Say("It can't be used");return; }
     _Say("Turn it off and on now");
     settingsChanged = true;browsing = false;
@@ -308,7 +318,7 @@ static void _DrawCharacter(uint8_t *fb,int column,int row,uint8_t c,uint32_t ink
  */
 static void _Draw(void) {
     static int rows[ITEMS];                                                         // Where each is
-    static const char *titles[] = { "Hard disk 0","Hard disk 1","Hard disk 2","Hard disk 3" };
+    static const char *titles[] = { "Hard disk 0","Hard disk 1","Hard disk 2","Hard disk 3","","","","Floppy" };
     const char *title = !browsing ? "Macintosh LC" : titles[browsingFor];
     memset(text,' ',sizeof(text));
     for (int row = 0;row < ROWS;row++) text[row][COLUMNS] = '\0';
@@ -422,7 +432,8 @@ static void _MenuKey(uint8_t code) {
             if (item->change != NULL) { item->change(direction);settingsChanged = true; }
             break;
         case KEY_DELETE:
-            if (selected < DISKS_SHOWN) { DSKInsert(selected,NULL);settingsChanged = true; }
+            if (selected == 0) { if (FLPIsThere()) _Say("Out, but the Mac may still want it");FLPInsert(NULL); }
+            else if (selected < DISKS_SHOWN) { DSKInsert(selected - 1,NULL);settingsChanged = true; }
             break;
         case KEY_ESC:
             _Close();break;

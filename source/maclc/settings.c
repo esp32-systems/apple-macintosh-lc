@@ -101,6 +101,6 @@ void PRMUpdate(void) {                                                          
     static int frames = 0;
     if (memcmp(last,EGRGetPRAM(),EGR_PRAM_SIZE) != 0) { memcpy(last,EGRGetPRAM(),EGR_PRAM_SIZE);frames = 0; }
     if (++frames != 120) return;
-    DSKFlush();
+    DSKFlush();FLPFlush();
     if (memcmp(saved,last,EGR_PRAM_SIZE) != 0) { memcpy(saved,last,EGR_PRAM_SIZE);_Write(PRAM_NAME,saved,EGR_PRAM_SIZE); }
 }

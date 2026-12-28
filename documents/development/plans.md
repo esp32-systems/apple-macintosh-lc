@@ -44,7 +44,8 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 ## 6. Disks (needs system disks)
 
 - [x] SCSI : a hard disk image, through the 5380
-- [ ] Floppies : 800K and 1.44M images
+- [x] Floppies : 400K, 720K, 800K and 1.44M images, read, written and formatted
+- [ ] One that is from a real Mac, and one that it starts from
 - [ ] A folder on the SD card as a disk, if it can be done
 
 **Done when** System 7 shows the Finder from a hard disk, and a program runs.
