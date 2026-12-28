@@ -17,7 +17,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 3. The processor
 
-- [ ] The 68020 in the LC's memory map : RAM, ROM, and the overlay at reset
+- [x] The 68020 in the LC's memory map : RAM, ROM, and the overlay at reset
 - [ ] Its own tests still pass
 - [ ] Its speed on the board, in that map
 
@@ -25,9 +25,9 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 4. The ROM starts (needs the ROM)
 
-- [ ] VIA 1, and the V8's second one ("pseudo VIA") ; interrupts at levels 1, 2 and 4
-- [ ] The Egret's work : ADB, the clock, the settings memory (PRAM), reset. Done by us, not by running its own program
-- [ ] The SCC enough to be found
+- [x] VIA 1, and the V8's second one ("pseudo VIA") ; interrupts at levels 1, 2 and 4
+- [x] The Egret's work : ADB, the clock, the settings memory (PRAM), reset. Done by us, not by running its own program
+- [x] The SCC enough to be found
 - [ ] `control.py` and the debugger
 
 **Done when** the ROM has done its tests, and shows the disk with a question mark.
@@ -35,14 +35,14 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 ## 5. Picture, keyboard and mouse
 
 - [ ] 1, 2, 4 and 8 bits a pixel, 512 x 384 and 640 x 480 ; 16 bits at 512 x 384
-- [ ] The Ariel's palette
-- [ ] ADB keyboard and mouse
+- [x] The Ariel's palette
+- [x] ADB keyboard and mouse
 
 **Done when** the pointer moves.
 
 ## 6. Disks (needs system disks)
 
-- [ ] SCSI : a hard disk image, through the 5380
+- [x] SCSI : a hard disk image, through the 5380
 - [ ] Floppies : 800K and 1.44M images
 - [ ] A folder on the SD card as a disk, if it can be done
 
@@ -54,7 +54,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 8. Sound
 
-- [ ] The V8's sound chip : 8 bits, one channel, 22257Hz
+- [ ] The V8's sound chip : 8 bits, one channel, 22257Hz (written, but not heard yet)
 
 ## 9. Turbo
 
