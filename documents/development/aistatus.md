@@ -26,8 +26,8 @@ ROMs are in `build/roms/maclc` (and `egret`, for MAME), and System 7.5 in `disks
 
 ## Seen working on the PC
 
-The chime, menus and submenus, 256 colours (Monitors), the Calculator, Jigsaw Puzzle, and the disk's window. For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
+The chime, menus and submenus, 256 colours (Monitors), the Calculator, Jigsaw Puzzle, and the disk's window. Dark Castle (its title), Rescue! (its game's screen) and Maelstrom (its first notice, in greys and in 256 colours) start and make sound ; none has been played, and the sound was measured, not listened to. Maelstrom's screen is black for about 15 seconds while it loads. For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
 
 ## Next
 
-The games on the disk (Dark Castle, Maelstrom, Falcon, Rescue!, Oregon Trail) and their sound, 512 x 384 in 16 bit colour, the debugger, floppies, then its speed on the board.
+Playing the games, and hearing them ; Falcon and Oregon Trail ; 512 x 384 in 16 bit colour, the debugger, floppies, then its speed on the board.
