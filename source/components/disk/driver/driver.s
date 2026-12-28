@@ -99,11 +99,18 @@ control:
 status: moveq   #3,%d0
 ask:    move.l  %a2,-(%sp)
         move.l  #PORT,%a2
+again:  .short  0x40E7                                  ; (An interrupt may use another disk's)
+        .short  0x007C,0x0700                           ; MOVE SR,-(SP) ; ORI #$700,SR ; and below, MOVE (SP)+,SR
         move.l  %a0,(4,%a2)
         move.l  %a1,(8,%a2)
         move.w  %d0,(%a2)
         move.w  (2,%a2),%d0
-        ext.l   %d0
+        .short  0x46DF
+        cmpi.w  #1,%d0                                  ; There is more of it : a piece at a time, as sound's interrupts
+        BRANCHNE done                                   ; can't wait for all of a big one
+        moveq   #4,%d0
+        BRANCH  again
+done:   ext.l   %d0
         move.l  (%sp)+,%a2
         btst    #1,(6,%a0)                              ; Is the caller waiting for just this ?
         BRANCHNE now

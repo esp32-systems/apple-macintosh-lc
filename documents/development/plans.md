@@ -55,7 +55,8 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 8. Sound
 
-- [ ] The V8's sound chip : 8 bits, one channel, 22257Hz (the startup chime is right ; three games make sound, not listened to yet)
+- [x] The V8's sound chip : 8 bits, one channel, 22254.5Hz
+- [ ] Somebody has listened to it (it has only been measured)
 
 ## 9. Turbo
 

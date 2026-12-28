@@ -144,24 +144,25 @@ static uint8_t buffer[MOST * DSK_BLOCK];
 
 static uint32_t _Long(int reg) { return ((uint32_t)port[reg] << 24) | (port[reg + 1] << 16) | (port[reg + 2] << 8) | port[reg + 3]; }
 
-static int _Transfer(int disk,uint32_t request,uint32_t entry) {
+//
+//      A piece of a request, of 16K at most. The driver asks for the next while the answer is 1, so interrupts aren't held up.
+//
+static int _Transfer(int disk,uint32_t request,uint32_t entry,bool isFirst) {
     DISK *d = &disks[disk];
-    uint32_t at = CPURead(request + IO_BUFFER,4),left = CPURead(request + IO_WANTED,4),block = CPURead(entry + DCE_POSITION,4);
+    if (isFirst) CPUWrite(request + IO_DONE,0,4);
+    const uint32_t done = CPURead(request + IO_DONE,4),left = CPURead(request + IO_WANTED,4) - done,at = CPURead(request + IO_BUFFER,4) + done;
+    const uint32_t block = CPURead(entry + DCE_POSITION,4) / DSK_BLOCK;
     const bool isWrite = (CPURead(request + IO_TRAP,2) & 0xFF) == 3;
-    CPUWrite(request + IO_DONE,0,4);
-    if ((left | block) & (DSK_BLOCK - 1)) return ERR_PARAMETER;
+    if ((left | CPURead(entry + DCE_POSITION,4)) & (DSK_BLOCK - 1)) return ERR_PARAMETER;
     if (isWrite && d->isProtected) return ERR_PROTECTED;
-    block /= DSK_BLOCK;
-    for (uint32_t done = 0;left != 0;) {
-        const int count = (left > sizeof(buffer)) ? MOST : left / DSK_BLOCK,size = count * DSK_BLOCK;
-        if (isWrite) { MACCopyFrom(buffer,at,size);if (!_File(d,block,count,buffer,true)) return ERR_WRITE; }
-        else { if (!_File(d,block,count,buffer,false)) return ERR_READ;MACCopyTo(at,buffer,size); }
-        at += size;block += count;left -= size;done += size;
-        CPUWrite(request + IO_DONE,done,4);
-        CPUWrite(entry + DCE_POSITION,block * DSK_BLOCK,4);
-        CPUTakeCycles(size * 4);
-    }
-    return 0;
+    if (left == 0) return 0;
+    const int count = (left > sizeof(buffer)) ? MOST : left / DSK_BLOCK,size = count * DSK_BLOCK;
+    if (isWrite) { MACCopyFrom(buffer,at,size);if (!_File(d,block,count,buffer,true)) return ERR_WRITE; }
+    else { if (!_File(d,block,count,buffer,false)) return ERR_READ;MACCopyTo(at,buffer,size); }
+    CPUWrite(request + IO_DONE,done + size,4);
+    CPUWrite(entry + DCE_POSITION,(block + count) * DSK_BLOCK,4);
+    CPUTakeCycles(size * 4 * MACGetTurbo());
+    return (left == (uint32_t)size) ? 0 : 1;
 }
 
 static int _Do(int what) {
@@ -173,7 +174,7 @@ static int _Do(int what) {
     const int disk = -33 - (int16_t)CPURead(entry + DCE_NUMBER,2);
     if (!DSKIsThere(disk)) return ERR_OFFLINE;
     const int code = CPURead(request + CS_CODE,2);
-    if (what == 1) return _Transfer(disk,request,entry);
+    if (what == 1 || what == 4) return _Transfer(disk,request,entry,what == 1);
     if (what == 2) {
         if (code == 23) { CPUWrite(request + CS_PARAMETER,1,4);return 0; }          // What it is : a hard disk
         return (code == 1 || code == 5 || code == 65) ? 0 : ERR_CONTROL;

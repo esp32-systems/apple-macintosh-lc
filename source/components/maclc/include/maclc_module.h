@@ -21,7 +21,7 @@
 #define MAC_BOARD_RAM       (0x200000)
 #define MAC_VRAM_SIZE       (0x80000)
 #define MAC_NEVER           (INT64_MAX)
-#define MAC_SOUND_RATE      (22257)
+#define MAC_SOUND_CYCLES    (704)                                                   // CPU cycles in one of its samples : 22254.5Hz
 
 typedef struct {
     uint8_t *ram,*rom,*vram;                                                        // Words in the host's order. The SIMMs, then the board's

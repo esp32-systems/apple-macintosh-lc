@@ -10,7 +10,7 @@ The memory map was checked against MAME's `maclc` on 28th December 2026. `build/
 | V8 | One chip : memory, video, sound, the second VIA |
 | Video | 512 x 384 (12" RGB) or 640 x 480 (VGA). 256K of video memory, or 512K |
 | Palette | Ariel, 256 colours of 16 million |
-| Sound | Apple Sound Chip, the V8's kind : one channel, 8 bits, 22257Hz, with a FIFO |
+| Sound | Apple Sound Chip, the V8's kind : one channel, 8 bits, 22254.5Hz (704 cycles of the processor a sample ; often given as 22257), with a FIFO |
 | Egret | A 68HC05 : ADB (keyboard and mouse), the clock, PRAM, power and reset. It talks through VIA 1's shift register |
 | SCSI | 5380, with help to move blocks |
 | Floppy | SWIM : 800K GCR, 1.44M MFM |

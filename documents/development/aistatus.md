@@ -28,8 +28,20 @@ ROMs are in `build/roms/apple-macintosh-lc` (and `egret`, for MAME), and System 
 
 ## Seen working on the PC
 
-The chime, menus and submenus, 256 colours (Monitors), the Calculator, Jigsaw Puzzle, and the disk's window. Dark Castle (its title), Rescue! (its game's screen) and Maelstrom (its first notice, in greys and in 256 colours) start and make sound ; none has been played, and the sound was measured, not listened to. Maelstrom's screen is black for about 15 seconds while it loads. For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
+The chime, menus and submenus, 256 colours (Monitors), the Calculator, Jigsaw Puzzle, and the disk's window. The games on the disk were played by script :
+
+| | |
+| --- | --- |
+| Dark Castle | Two rooms : walks, throws, jumps, dies and starts again. In the Great Hall the doors are chosen with 1 to 4 |
+| Maelstrom | Turned, flew and shot : 1,500 points. Its keys are Shift, Control, Space, Command and Option. Black for about 15 seconds while it loads |
+| Rescue! | A whole game, lost |
+| Falcon | Took off (W lets the brakes go, = is the throttle) and climbed to 1,800 feet |
+| Oregon Trail | Shopped, chose May, and got to Independence |
+
+The sound was measured in `-wav` recordings, not heard. The chime's pitches are within 0.05% of those in MAME's recording. Long sounds had gaps of 10 to 45ms when the disk was used, as our driver did all of a transfer at once, with the interrupts waiting. It now does 16K at a time, and they have gone.
+
+For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
 
 ## Next
 
-Playing the games, and hearing them ; Falcon and Oregon Trail ; 512 x 384 in 16 bit colour, the debugger, floppies, then its speed on the board.
+Hearing the games ; 512 x 384 in 16 bit colour, the debugger, floppies, then its speed on the board.
