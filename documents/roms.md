@@ -4,7 +4,7 @@ The Mac needs its ROM, and a disk with a system on it. Neither is in the reposit
 
 ## The ROM
 
-**It goes in `/apple-macintosh-lc/system/` on the SD card**, with the name `350eacf0.rom`. On a PC the "SD card" is the `-storage` directory. If it isn't there, `build/roms/apple-macintosh-lc/`, beside the program, is looked in.
+**It goes in `/systems/roms/apple-macintosh-lc/` on the SD card**, with the name `350eacf0.rom`. On a PC the "SD card" is the `-storage` directory. If it isn't there, `build/roms/apple-macintosh-lc/`, beside the program, is looked in.
 
 | File | Bytes | What it is | SHA-256 |
 | --- | --- | --- | --- |

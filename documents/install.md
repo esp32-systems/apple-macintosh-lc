@@ -29,8 +29,8 @@ If you build it yourself, the file is `source/maclc/build/board/p4/firmware.fact
 ### Adding the ROM and a disk
 
 1. Put the board's SD card in your PC.
-2. Create a folder on it called `apple-macintosh-lc`, and inside that a folder called `system`.
-3. Copy the ROM into the `system` folder. It must be called `350eacf0.rom`.
+2. Create a folder on it called `systems`, inside that one called `roms`, and inside that one called `apple-macintosh-lc`.
+3. Copy the ROM into the `apple-macintosh-lc` folder. It must be called `350eacf0.rom`.
 4. Copy your disk images into the `apple-macintosh-lc` folder.
 5. Put the card back in the board and restart it. If the ROM is missing or is the wrong size, the screen says so.
 6. Press Print Screen for the menu, choose "Hard disk 0" and then your disk. Then choose "Off and on again".
@@ -60,8 +60,8 @@ sudo usermod -aG dialout $USER
 There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\maclc`. Keep `maclc.exe` and `SDL3.dll` together.
-2. In that folder, create a folder called `apple-macintosh-lc`, and inside that a folder called `system`.
-3. Copy the ROM into the `system` folder with the name `350eacf0.rom`, and your disk images into `apple-macintosh-lc`.
+2. In that folder, create a folder called `systems`, inside that one called `roms`, and inside that one called `apple-macintosh-lc`.
+3. Copy the ROM into the `apple-macintosh-lc` folder with the name `350eacf0.rom`, and your disk images into `apple-macintosh-lc`.
 4. Double-click `maclc.exe`. Press Print Screen or F12 for the menu, and choose the disk.
 
 ## Installing it on Linux

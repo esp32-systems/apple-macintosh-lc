@@ -1,6 +1,6 @@
 # GitHub, and putting it on the board
 
-The repository will be https://github.com/esp32-systems/apple-macintosh-lc. It is only on the owner's PC yet. `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
+The repository is https://github.com/esp32-systems/apple-macintosh-lc. `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
 
 | | |
 | --- | --- |

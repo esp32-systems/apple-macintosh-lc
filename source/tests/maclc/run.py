@@ -70,11 +70,11 @@ def WithoutROM(directory):
     try:
         Check("it waits for its ROM","1 0 0" in mac.Command("STATUS"))
         if os.path.isfile(ROM):
-            shutil.copytree(os.path.dirname(ROM),os.path.join(storage,NAME,"system"))
+            shutil.copytree(os.path.dirname(ROM),os.path.join(storage,"systems","roms",NAME))
             time.sleep(3)
             Check("and starts when it comes","1 0 0" not in mac.Command("STATUS"))
     finally: mac.Close()
-    with open(mac.log) as f: Check("and had said where it goes","/" + NAME + "/system" in f.read())
+    with open(mac.log) as f: Check("and had said where it goes","/systems/roms/" + NAME in f.read())
 
 def Forks(path):                                                                # On an HFS disk's image, the two forks of every file of each name
     data = open(path,"rb").read()
