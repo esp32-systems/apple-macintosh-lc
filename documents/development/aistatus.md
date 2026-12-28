@@ -42,8 +42,10 @@ The sound was measured in `-wav` recordings, not heard. The chime's pitches are 
 
 512 x 384 has thousands of colours, 16 bits a pixel (Monitors, with `-monitor 512`). The same words put in the video memory gave the same picture as MAME's, in every pixel (`build/mame/hi16.lua`).
 
+The debugger's screen and each of its keys (it is the Amiga's).
+
 For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
 
 ## Next
 
-Hearing the games ; the debugger, floppies, then its speed on the board.
+Hearing the games ; floppies, then its speed on the board.

@@ -29,7 +29,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 - [x] The Egret's work : ADB, the clock, the settings memory (PRAM), reset. Done by us, not by running its own program
 - [x] The SCC enough to be found
 - [x] `control.py`
-- [ ] The debugger (built in, but not looked at yet)
+- [x] The debugger
 
 **Done when** the ROM has done its tests, and shows the disk with a question mark.
 
