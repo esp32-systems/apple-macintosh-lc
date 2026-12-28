@@ -35,7 +35,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 5. Picture, keyboard and mouse
 
-- [ ] 1, 2, 4 and 8 bits a pixel, 512 x 384 and 640 x 480 ; 16 bits at 512 x 384
+- [x] 1, 2, 4 and 8 bits a pixel, 512 x 384 and 640 x 480 ; 16 bits at 512 x 384
 - [x] The Ariel's palette
 - [x] ADB keyboard and mouse
 

@@ -40,8 +40,10 @@ The chime, menus and submenus, 256 colours (Monitors), the Calculator, Jigsaw Pu
 
 The sound was measured in `-wav` recordings, not heard. The chime's pitches are within 0.05% of those in MAME's recording. Long sounds had gaps of 10 to 45ms when the disk was used, as our driver did all of a transfer at once, with the interrupts waiting. It now does 16K at a time, and they have gone.
 
+512 x 384 has thousands of colours, 16 bits a pixel (Monitors, with `-monitor 512`). The same words put in the video memory gave the same picture as MAME's, in every pixel (`build/mame/hi16.lua`).
+
 For tests, `-do` can put the pointer anywhere (`at<x>/<y>`). The Finder is ready at about frame 8200, after Return at 3000.
 
 ## Next
 
-Hearing the games ; 512 x 384 in 16 bit colour, the debugger, floppies, then its speed on the board.
+Hearing the games ; the debugger, floppies, then its speed on the board.
