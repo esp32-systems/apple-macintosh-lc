@@ -44,7 +44,7 @@ class ControlError(Exception):
 #
 # *******************************************************************************************
 
-ROMS = ""                                                                       # The directory in /roms, and in build/roms
+ROMS = ""                                                                       # The machine's directory, and the one in build/roms
 
 FRAME_RATE = 60                                                                 # Frames a second, if the emulator doesn't say
 CPU = "The CPU"                                                                 # What its speed is called
@@ -639,15 +639,15 @@ def Rename(link,storage,words,args):
 def MakeDirectory(link,storage,words,args):
     storage.MakeDirectory(words[0])
 
-@Optional("roms [local dir]","put the ROMs in /roms/{ROMS} (from build/roms/{ROMS})","files",(0,1))
+@Optional("roms [local dir]","put the ROMs in /{ROMS}/system (from build/roms/{ROMS})","files",(0,1))
 def PutROMs(link,storage,words,args):
     source = words[0] if words else os.path.join(HERE,"../../build/roms",ROMS)
     if not os.path.isdir(source) or not os.listdir(source):
         raise ControlError("There are none in {0} : see documents/roms.md".format(source))
-    for name in ("/roms","/roms/" + ROMS):
+    for name in ("/" + ROMS,"/" + ROMS + "/system"):
         if not storage.Exists(name): storage.MakeDirectory(name)
     for name in sorted(os.listdir(source)):
-        Put(storage,os.path.join(source,name),"/roms/{0}/{1}".format(ROMS,name))
+        Put(storage,os.path.join(source,name),"/{0}/system/{1}".format(ROMS,name))
 
 #
 #       What is in the machine. With no name they say what is, and - takes it out.

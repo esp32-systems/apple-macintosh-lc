@@ -12,7 +12,7 @@
 #       python3 getroms.py <directory> [to]
 #
 #       It goes by what is in each file, not its name, so any copy will do. The second is build/roms/apple-macintosh-lc if not
-#       given, where the PC's emulator looks as well as in /roms/apple-macintosh-lc on its storage. "control.py roms" sends it from
+#       given, where the PC's emulator looks as well as in /apple-macintosh-lc/system on its storage. "control.py roms" sends it from
 #       there to the SD card. See documents/roms.md.
 #
 import hashlib,os,sys

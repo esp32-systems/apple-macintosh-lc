@@ -4,7 +4,7 @@
 
     build/maclc -storage build/carda -disk0 /apple-macintosh-lc/System7.5.dsk
 
-The system's name is `apple-macintosh-lc` : its directories on the card are `/apple-macintosh-lc` (settings, `pram.bin`, disks) and `/roms/apple-macintosh-lc`, and that is what the board's program says it is (`PROJECT` in `source/maclc/Makefile`). The PC's program and the source's directories are still `maclc`.
+The system's name is `apple-macintosh-lc` : its directories on the card are `/apple-macintosh-lc` (settings, `pram.bin`, disks) and `/apple-macintosh-lc/system` (the ROM), and that is what the board's program says it is (`PROJECT` in `source/maclc/Makefile`). The PC's program and the source's directories are still `maclc`.
 
 | Part | Where |
 | --- | --- |
