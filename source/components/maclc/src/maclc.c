@@ -24,12 +24,16 @@
 #include "maclc_module.h"
 #include "egret_module.h"
 #include "disk_module.h"
+#ifdef CPU_DEBUGGER
+#include "cpu_debugger.h"
+#endif
 #ifndef RUNTIME
 #include "esp_heap_caps.h"
 #endif
 
 MACHINE mac;
 static uint32_t wantedSIMM = 0x800000;
+static int wantedMonitor = 6;
 static int64_t viaDue,blankEnds;
 static uint8_t arielAddress,arielControl,arielKey,arielPart,arielColour[3];
 
@@ -41,7 +45,7 @@ static uint8_t arielAddress,arielControl,arielKey,arielPart,arielColour[3];
 //
 // *******************************************************************************************
 
-int64_t MACTime(void) { return mac.cpuTime + ((mac.runsTo == 0) ? 0 : cpu.given - CPUCyclesLeft()); }
+int64_t MACTime(void) { return mac.cpuTime + ((mac.runsTo == 0) ? 0 : (cpu.given - CPUCyclesLeft()) / MACGetTurbo()); }
 
 static void _Recalculate(void) {
     uint8_t *p = mac.pseudo;
@@ -77,8 +81,10 @@ static void _RunTo(int64_t end) {
         if (ASCNext() < next) next = ASCNext();
         if (next > mac.cpuTime) {
             mac.runsTo = next;
-            const int done = CPUExecute((int)(next - mac.cpuTime));
-            mac.cpuTime += done;mac.runsTo = 0;
+            static int spare = 0;                                                   // Of its cycles, less than a real one
+            const int turbo = MACGetTurbo();
+            spare += CPUExecute((int)(next - mac.cpuTime) * turbo);
+            mac.cpuTime += spare / turbo;spare %= turbo;mac.runsTo = 0;
         }
         if (EGRNext() <= mac.cpuTime) EGRRun(mac.cpuTime,VIATIME());
         if (ASCNext() <= mac.cpuTime) ASCRun(mac.cpuTime);
@@ -88,6 +94,9 @@ static void _RunTo(int64_t end) {
 }
 
 void MACRunFrame(void) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     const int64_t end = mac.cpuTime - mac.cpuTime % MAC_FRAME + MAC_FRAME;
     mac.pseudo[2] &= ~0x40;_Recalculate();MACLook();                                // The display has got to its end
     _RunTo(end - MAC_FRAME * 11 / 12);
@@ -172,7 +181,7 @@ static void _WriteAriel(int reg,uint8_t d) {
 
 static uint8_t _ReadIO(uint32_t a) {
     switch ((a >> 13) & 0x1F) {
-        case 0x00 : { CPUTakeCycles(MAC_VIA_CYCLES);const uint8_t v = VIARead(&mac.via,(a >> 9) & 15,VIATIME());MACLook();return v; }
+        case 0x00 : { CPUTakeCycles(MAC_VIA_CYCLES * MACGetTurbo());const uint8_t v = VIARead(&mac.via,(a >> 9) & 15,VIATIME());MACLook();return v; }
         case 0x02 : return SCCRead((a >> 1) & 3);
         case 0x03 : case 0x09 : return SCSReadDMA();
         case 0x08 : return ((a >> 4) & 7) == 6 && (a & 0x200) ? SCSReadDMA() : SCSRead((a >> 4) & 7);
@@ -189,7 +198,7 @@ static void _WriteIO(uint32_t a,uint8_t d) {
     switch ((a >> 13) & 0x1F) {
         case 0x00 : {
             const int reg = (a >> 9) & 15;
-            CPUTakeCycles(MAC_VIA_CYCLES);
+            CPUTakeCycles(MAC_VIA_CYCLES * MACGetTurbo());
             VIAWrite(&mac.via,reg,d,VIATIME());
             if (reg == VIA_ORB || reg == VIA_DDRB) EGRPortB(mac.via.orB & mac.via.ddrB,MACTime());
             MACLook();
@@ -295,6 +304,8 @@ static void _ResetDevices(void) {                                               
     ASCReset();SCCReset();SWMReset();SCSReset();
 }
 
+int MACGetMonitor(void) { return wantedMonitor; }
+void MACSetMonitor(int which) { wantedMonitor = (which == 2) ? 2 : 6; }
 int MACGetRAM(void) { return (wantedSIMM + MAC_BOARD_RAM) >> 20; }
 bool MACSetRAM(int megabytes) {
     if (megabytes != 2 && megabytes != 4 && megabytes != 6 && megabytes != 10) return false;
@@ -321,7 +332,6 @@ bool MACInitialise(void) {
     if (mac.rom == NULL) {
         mac.rom = _Allocate(MAC_ROM_SIZE);mac.vram = _Allocate(MAC_VRAM_SIZE);mac.ram = _Allocate(0x800000 + MAC_BOARD_RAM);
         if (mac.rom == NULL || mac.vram == NULL || mac.ram == NULL || !CPUInitialise(&machine,mac.ram,MAC_BOARD_RAM)) return false;
-        mac.monitor = 6;
     }
     EGRInitialise(&mac.via,_EgretChanged);
     return true;
@@ -330,7 +340,7 @@ bool MACInitialise(void) {
 void MACReset(bool isCold) {
     if (isCold) {
         memset(mac.ram,0,0x800000 + MAC_BOARD_RAM);memset(mac.vram,0,MAC_VRAM_SIZE);
-        mac.simmSize = wantedSIMM;
+        mac.simmSize = wantedSIMM;mac.monitor = wantedMonitor;
     }
     mac.runsTo = 0;mac.overlay = true;mac.ramConfig = 0;
     memset(mac.pseudo,0,sizeof(mac.pseudo));mac.pseudo[2] = 0x7F;

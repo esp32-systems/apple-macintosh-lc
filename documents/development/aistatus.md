@@ -1,9 +1,13 @@
 # Where it is
 
-28th December 2026. The machine is written, and System 7.5 starts from its hard disk to the Finder, with the keyboard and mouse. That is in a small program for tests on the PC (`build/harness`, not committed). There is no application yet, and nothing has been on the board.
+28th December 2026. The PC version starts System 7.5 from its hard disk to the Finder, with the keyboard, mouse, clock, menu and `control.py`. The board's file compiles (1.5MB) and has never been on a board.
+
+    build/maclc -storage build/carda -disk0 /maclc/System7.5.dsk
 
 | Part | Where |
 | --- | --- |
+| The application : menu, settings, input | `source/maclc` |
+| Its picture on the display, and its clock | `video.c` and `run.c` in `source/components/maclc/src` |
 | The V8 : memory, interrupts, palette, picture, time | `source/components/maclc/src/maclc.c` |
 | Sound, serial ports, floppy controller (only enough to be found) | `asc.c`, `scc.c`, `swim.c` there |
 | The Egret, and the ADB keyboard and mouse | `source/components/egret` |
@@ -21,4 +25,4 @@ ROMs are in `build/roms/maclc` (and `egret`, for MAME), and System 7.5 in `disks
 
 ## Next
 
-The application (phase 2, and 7) : rename what came from the Amiga, `source/maclc`, the menu, `control.py` and the debugger.
+Sound (written, not heard), colours (only black and white has been seen), the debugger, floppies, a program run from the disk, then its speed on the board.

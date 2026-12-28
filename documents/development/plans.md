@@ -10,7 +10,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 2. The framework
 
-- [ ] Copied from amiga-1200 and renamed, without the Amiga's chips
+- [x] Copied from amiga-1200 and renamed, without the Amiga's chips
 - [ ] `testdisplay` runs on the PC, and builds for the board
 
 **Done when** both work, and no Amiga name is left where it shouldn't be.
@@ -28,7 +28,8 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 - [x] VIA 1, and the V8's second one ("pseudo VIA") ; interrupts at levels 1, 2 and 4
 - [x] The Egret's work : ADB, the clock, the settings memory (PRAM), reset. Done by us, not by running its own program
 - [x] The SCC enough to be found
-- [ ] `control.py` and the debugger
+- [x] `control.py`
+- [ ] The debugger (built in, but not looked at yet)
 
 **Done when** the ROM has done its tests, and shows the disk with a question mark.
 
@@ -50,7 +51,7 @@ It starts from the Amiga 1200's emulator, which has the same processor (a 68020 
 
 ## 7. The menu and settings
 
-- [ ] Memory (2, 4, 6, 10M), the monitor, the disks
+- [x] Memory (2, 4, 6, 10M), the monitor, the disks
 
 ## 8. Sound
 

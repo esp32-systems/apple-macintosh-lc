@@ -39,10 +39,34 @@ typedef struct {
 
 extern MACHINE mac;
 
+typedef struct {
+    uint32_t frames,drawn;
+    uint64_t busy;                                                                  // Microseconds spent running it
+} MACSTATISTICS;
+#define MAC_MAX_SPEED       (16)
+bool MACUpdate(void);                                                               // Run a frame, if it is time
+void MACSetSpeed(int times);                                                        // 0 flat out
+int MACGetSpeed(void);
+void MACSetTurbo(int times);                                                        // The CPU's speed only, 1 to 8
+int MACGetTurbo(void);
+void MACPause(bool on);
+bool MACIsPaused(void);
+void MACRunFrames(uint32_t frames);
+uint32_t MACFramesLeft(void);
+void MACDrawNextFrame(void);
+MACSTATISTICS *MACGetStatistics(void);
+
+bool VIDInitialise(void);
+void VIDDraw(void);
+void VIDDrawAll(void);                                                              // The next has all of it
+bool VIDReady(void);
+
 bool MACInitialise(void);
 bool MACSetROM(const uint8_t *rom,uint32_t size);
 bool MACSetRAM(int megabytes);                                                      // 2, 4, 6 or 10. From the next cold reset
 int MACGetRAM(void);
+void MACSetMonitor(int which);                                                      // 2 : 512 x 384, 6 : 640 x 480. From the next cold reset
+int MACGetMonitor(void);
 void MACReset(bool isCold);
 void MACRunFrame(void);
 int64_t MACTime(void);                                                              // In CPU cycles, even while it runs

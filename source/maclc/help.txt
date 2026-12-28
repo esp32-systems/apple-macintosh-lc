@@ -1,0 +1,15 @@
+  -disk0 ... -disk6 <file>  a hard disk, on the storage : the whole of one, or a volume by itself
+  -rom <file>        the ROM (from the PC, not the storage)
+  -ram <n>           megabytes : 2, 4, 6 or 10
+  -monitor <n>       512 for 512 x 384, or 640 for 640 x 480
+  -turbo <n>         the processor's speed only, 1 to 8 times
+  -speed <n>         run at n times the speed, 1-16 ; 0 is flat out
+  -frames <n>        run for n frames, then close
+  -screenshot <file> save the display (a PPM file on the PC) when it closes
+  -every <n>         and every n frames, with the frame's number after its name
+  -wav <file>        save the sound, instead of playing it
+  -debug             start stopped, in the debugger (Scroll Lock)
+  -type <text>       type this once the Finder is likely to be ready. \n is RETURN
+  -do <list>         what to press, and when : <frame>:<what>, with commas between. main.c lists them
+
+Example : maclc -storage mycard -disk0 /maclc/System7.5.dsk
