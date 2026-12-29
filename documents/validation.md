@@ -1,6 +1,10 @@
 # What was tried
 
-28th December 2026, on the PC. **Nothing has been tried on the board** : its file builds, and no more is known.
+28th December 2026, on the PC, but for what the next part says.
+
+## On the board
+
+29th December 2026. System 7.5 starts from its hard disk, up to its notice that the Mac wasn't shut down properly, at full speed : 60 frames a second, all of them drawn, with the first core 40% busy. The menu opens. **No program or game has been tried there, nor the mouse, the keyboard, or floppies, and nobody has listened to it.**
 
 ## The processor
 
