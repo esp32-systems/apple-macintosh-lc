@@ -14,7 +14,7 @@ The last one clicks on places, so it needs the owner's System 7.5 disk, with its
 ## Trying something
 
 ```
-SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy build/maclc -storage mycard -disk0 /apple-macintosh-lc/System7.5.dsk -speed 0 -frames 9000 -do "3000:key28,8300:at600/45,8310:click,8322:click" -screenshot 1.ppm -wav 1.wav
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy build/maclc -storage mycard -disk0 /software/apple-macintosh-lc/System7.5.dsk -speed 0 -frames 9000 -do "3000:key28,8300:at600/45,8310:click,8322:click" -screenshot 1.ppm -wav 1.wav
 ```
 
 `-do` is a list of frames and what to do then : `key<USB code>`, `down` and `up`, `click`, `press`, `let`, and `at<x>/<y>` to put the pointer anywhere. The Finder is ready at about frame 8200, after Return at 3000. Both drivers are dummies so that there is no window and no sound, but both are still made.

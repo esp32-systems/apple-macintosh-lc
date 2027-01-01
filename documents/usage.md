@@ -6,7 +6,7 @@ It is a Macintosh LC with a hard disk. What it needs, and where that goes, is in
 
 ```
 make -C source/maclc emulator
-build/maclc -storage mycard -disk0 /apple-macintosh-lc/System7.5.dsk
+build/maclc -storage mycard -disk0 /software/apple-macintosh-lc/System7.5.dsk
 ```
 
 It needs a C compiler, CMake and SDL3. `mycard` is a directory that stands for the board's SD card, so the disk here is `mycard/apple-macintosh-lc/System7.5.dsk`. Without `-storage` it is the current directory. A disk that is chosen in the menu instead is there again the next time.
@@ -49,7 +49,7 @@ Any of the mouse's buttons is the Mac's one.
 
 ## The menu
 
-Arrow keys move and change, Return chooses, and Delete takes a disk out. The Mac is stopped while the menu is open. The settings are kept in `/apple-macintosh-lc/maclc.cfg`, and what the Mac keeps for itself is in `pram.bin` beside it.
+Arrow keys move and change, Return chooses, and Delete takes a disk out. The Mac is stopped while the menu is open. The settings are kept in `/software/apple-macintosh-lc/maclc.cfg`, and what the Mac keeps for itself is in `pram.bin` beside it.
 
 - **Floppy** : see below.
 - **Hard disk 0 to 3** : the Mac only looks for these when it starts, so choose "Off and on again" after a change.

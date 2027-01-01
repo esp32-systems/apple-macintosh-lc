@@ -254,7 +254,7 @@ static void _Browse(int what) {
     if (entries == NULL) { _Say("There is no memory for it");return; }
     FSOBJECTINFO info;
     if (directory[0] != '\0') strcpy(last,directory);
-    else if (FSStatus("/apple-macintosh-lc",&info) == 0) strcpy(last,"/apple-macintosh-lc");
+    else if (FSStatus("/software/apple-macintosh-lc",&info) == 0) strcpy(last,"/software/apple-macintosh-lc");
     browsingFor = what;
     if (_Where(what)[0] == '/' && strlen(_Where(what)) < sizeof(last)) {            // It starts where the disk is
         strcpy(last,_Where(what));

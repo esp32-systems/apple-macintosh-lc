@@ -17,7 +17,7 @@ They are at the bottom of the run's page, under "Actions", and are kept for 90 d
 1. On the PC, look at the Finder in the picture that this leaves, with a copy of a System 7.5 disk (`../roms.md`) :
 
 ```
-build/maclc -storage mycard -disk0 /apple-macintosh-lc/System7.5.dsk -speed 0 -frames 9000 -do "3000:key28" -screenshot 1.ppm
+build/maclc -storage mycard -disk0 /software/apple-macintosh-lc/System7.5.dsk -speed 0 -frames 9000 -do "3000:key28" -screenshot 1.ppm
 ```
 
 2. Run the tests in `tests.md`, the whole Mac's too. All should pass.

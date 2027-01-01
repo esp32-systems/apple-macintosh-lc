@@ -2,9 +2,9 @@
 
 28th December 2026. The PC version starts System 7.5 from its hard disk to the Finder, with the keyboard, mouse, clock, menu and `control.py`. The board's file compiles (1.5MB) and has never been on a board.
 
-    build/maclc -storage build/carda -disk0 /apple-macintosh-lc/System7.5.dsk
+    build/maclc -storage build/carda -disk0 /software/apple-macintosh-lc/System7.5.dsk
 
-The system's name is `apple-macintosh-lc` : its directories on the card are `/apple-macintosh-lc` (settings, `pram.bin`, disks) and `/apple-macintosh-lc/system` (the ROM), and that is what the board's program says it is (`PROJECT` in `source/maclc/Makefile`). The PC's program and the source's directories are still `maclc`.
+The system's name is `apple-macintosh-lc` : its directories on the card are `/software/apple-macintosh-lc` (settings, `pram.bin`, disks) and `/software/apple-macintosh-lc/system` (the ROM), and that is what the board's program says it is (`PROJECT` in `source/maclc/Makefile`). The PC's program and the source's directories are still `maclc`.
 
 | Part | Where |
 | --- | --- |

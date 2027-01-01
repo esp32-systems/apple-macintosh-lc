@@ -24,7 +24,7 @@
 #include "sound_module.h"
 #include "storage_module.h"
 
-#define DIRECTORY       "/apple-macintosh-lc"
+#define DIRECTORY       "/software/apple-macintosh-lc"
 #define FILE_NAME       DIRECTORY "/maclc.cfg"
 #define PRAM_NAME       DIRECTORY "/pram.bin"
 #define FILE_SIZE       (2048)                                                      // The most that is read
@@ -71,7 +71,7 @@ void SETLoad(void) {
 }
 
 static bool _Write(const char *name,const void *data,int size) {
-    if (STGIsAvailable()) FSCreateDirectory(DIRECTORY);
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory(DIRECTORY);
     int32_t h = STGIsAvailable() ? FSOpenMode((char *)name,FSMODE_WRITE | FSMODE_CREATE) : -1;
     if (h < 0) return false;
     const bool ok = FSWrite(h,(void *)data,size) == size;

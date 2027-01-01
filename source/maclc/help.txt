@@ -13,4 +13,4 @@
   -type <text>       type this once the Finder is likely to be ready. \n is RETURN
   -do <list>         what to press, and when : <frame>:<what>, with commas between. main.c lists them
 
-Example : maclc -storage mycard -disk0 /apple-macintosh-lc/System7.5.dsk
+Example : maclc -storage mycard -disk0 /software/apple-macintosh-lc/System7.5.dsk
