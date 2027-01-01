@@ -13,6 +13,8 @@ It needs a C compiler, CMake and SDL3. `mycard` is a directory that stands for t
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-disk0 <file>` to `-disk6 <file>` | A hard disk's image |
 | `-floppy <file>` | A floppy disk's image |
 | `-ram <n>` | Megabytes : 2, 4, 6 or 10 |
