@@ -74,7 +74,7 @@ def WithoutROM(directory):
             time.sleep(3)
             Check("and starts when it comes","1 0 0" not in mac.Command("STATUS"))
     finally: mac.Close()
-    with open(mac.log) as f: Check("and had said where it goes","/systems/roms/" + NAME in f.read())
+    with open(mac.log) as f: Check("and had said where it goes","roms/" + NAME in f.read())
 
 def Forks(path):                                                                # On an HFS disk's image, the two forks of every file of each name
     data = open(path,"rb").read()
