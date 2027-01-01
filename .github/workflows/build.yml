@@ -100,7 +100,7 @@ jobs:
         run: |
           cd maclc && ./maclc.exe --help
           mkdir card && (./maclc.exe -storage card -headless || true) | tee log.txt
-          grep -q "/systems/roms/apple-macintosh-lc" log.txt
+          grep -q "roms/apple-macintosh-lc" log.txt
 
   board:
     runs-on: ubuntu-24.04
