@@ -66,7 +66,7 @@ endif()
 
 include_directories(${LIBDIR}/include)
 foreach(part common display usb keyboard hid sound storage roms network 6522 egret disk cpu68020 maclc control)
-    if (EXISTS ${LIBDIR}/${part})
+    if (EXISTS ${LIBDIR}/${part}/src)
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
