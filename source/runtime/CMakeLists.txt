@@ -65,7 +65,7 @@ if (NOT EXISTS ${SHARED_DIR}/common)
 endif()
 
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage roms network via egret disk cpu68020 maclc control)
+foreach(part common display usb keyboard hid sound storage roms network 6522 egret disk cpu68020 maclc control)
     if (EXISTS ${LIBDIR}/${part})
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
@@ -122,7 +122,7 @@ file(GLOB_RECURSE SHARED_LIB
     "${SHARED_DIR}/keyboard/src/*.c"
     "${SHARED_DIR}/hid/src/*.c"
     "${SHARED_DIR}/roms/src/*.c"
-    "${LIBDIR}/via/src/*.c"
+    "${PARTS_DIR}/6522/src/*.c"
     "${LIBDIR}/egret/src/*.c"
     "${LIBDIR}/disk/src/*.c"
     "${LIBDIR}/maclc/src/*.c"

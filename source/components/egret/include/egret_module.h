@@ -12,7 +12,7 @@
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>
-#include "via_module.h"
+#include "6522.h"
 
 #define EGR_PRAM_SIZE       (256)
 #define EGR_NEVER           (INT64_MAX)

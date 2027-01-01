@@ -12,7 +12,7 @@
 #pragma once
 #include "common_module.h"
 #include "cpu_module.h"
-#include "via_module.h"
+#include "6522.h"
 
 #define MAC_CLOCK           (15667200)
 #define MAC_FRAME           (260469)                                                // CPU cycles in one of its 60.15Hz ticks

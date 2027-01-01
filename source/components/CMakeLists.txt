@@ -29,7 +29,7 @@ if (NOT EXISTS ${SHARED_DIR}/common)
     endif()
 endif()
 
-set(LIBRARY_PARTS common display usb keyboard hid sound storage roms network via egret disk cpu68020 maclc control)
+set(LIBRARY_PARTS common display usb keyboard hid sound storage roms network 6522 egret disk cpu68020 maclc control)
 
 set(LIBRARY_SOURCES "")
 set(LIBRARY_INCLUDES include)
