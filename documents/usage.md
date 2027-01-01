@@ -42,7 +42,7 @@ Any of the mouse's buttons is the Mac's one.
 
 | The emulator's own | |
 | --- | --- |
-| Print Screen or F12 | The menu |
+| Print Screen | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-Escape | Restart |
 | Ctrl-F12 | Turbo : 4 times, or normal again |

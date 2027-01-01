@@ -62,7 +62,7 @@ There is nothing to install: the emulator runs from its own folder.
 1. Unpack the Windows download into a folder, such as `C:\maclc`. Keep `maclc.exe` and `SDL3.dll` together.
 2. In that folder, create a folder called `systems`, inside that one called `roms`, and inside that one called `apple-macintosh-lc`.
 3. Copy the ROM into the `apple-macintosh-lc` folder with the name `350eacf0.rom`, and your disk images into `apple-macintosh-lc`.
-4. Double-click `maclc.exe`. Press Print Screen or F12 for the menu, and choose the disk.
+4. Double-click `maclc.exe`. Press Print Screen for the menu, and choose the disk.
 
 ## Installing it on Linux
 

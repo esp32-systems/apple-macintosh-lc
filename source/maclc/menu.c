@@ -9,14 +9,14 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Print Screen or F12 opens it, over the Mac's display, and the Mac stops (and is silent) while it is open.
+//      Print Screen opens it, over the Mac's display, and the Mac stops (and is silent) while it is open.
 //
 //          Up, down                        Move
 //          Return                          Do what is chosen, or change it
 //          Left, right                     Change it
 //          Delete                          Take the disk out
 //          A letter, in a list             The next that starts with it
-//          Print Screen, F12 or Escape     Close it
+//          Print Screen or Escape          Close it
 //
 //      The keyboard's handler only puts keys in a queue. They are used by the task that runs the Mac, so
 //      nothing changes in the middle of a frame. (From the C128's.)
@@ -472,7 +472,7 @@ static void _MenuKey(uint8_t code) {
 bool MENUpdate(void) {
     while (keysOut != __atomic_load_n(&keysIn,__ATOMIC_ACQUIRE)) {
         const uint8_t code = keyQueue[keysOut++ % KEYS];
-        if (code == KEY_SYSRQ || code == KEY_F12) { if (open) _Close(); else _Open(); }
+        if (code == KEY_SYSRQ) { if (open) _Close(); else _Open(); }
         else if (open) {
             changed = true;message[0] = '\0';
             if (browsing) _BrowseKey(code); else _MenuKey(code);
@@ -490,7 +490,7 @@ bool MENUpdate(void) {
  * @return     true if it is for the menu, and the Mac shouldn't have it.
  */
 bool MENKey(uint8_t code) {
-    if (!open && code != KEY_SYSRQ && code != KEY_F12) return false;
+    if (!open && code != KEY_SYSRQ) return false;
     keyQueue[keysIn % KEYS] = code;
     __atomic_store_n(&keysIn,keysIn + 1,__ATOMIC_RELEASE);
     return true;
