@@ -9,14 +9,14 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Print Screen opens it, over the Mac's display, and the Mac stops (and is silent) while it is open.
+//      Ctrl-F11 opens it, over the Mac's display, and the Mac stops (and is silent) while it is open.
 //
 //          Up, down                        Move
 //          Return                          Do what is chosen, or change it
 //          Left, right                     Change it
 //          Delete                          Take the disk out
 //          A letter, in a list             The next that starts with it
-//          Print Screen or Escape          Close it
+//          Ctrl-F11 or Escape          Close it
 //
 //      The keyboard's handler only puts keys in a queue. They are used by the task that runs the Mac, so
 //      nothing changes in the middle of a frame. (From the C128's.)

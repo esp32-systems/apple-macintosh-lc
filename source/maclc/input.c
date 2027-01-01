@@ -13,7 +13,7 @@
 //
 //      Ctrl-Escape     Restart
 //      Ctrl-F12        The processor's turbo, on or off
-//      Print Screen    The menu
+//      Ctrl-F11        The menu
 //
 //      Windows is Command, Alt is Option, and Menu is Command too. The wheel is the up and down arrows.
 //

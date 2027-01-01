@@ -26,6 +26,18 @@ When it has finished, the board restarts and runs the emulator.
 
 If you build it yourself, the file is `source/maclc/build/board/p4/firmware.factory.bin`.
 
+### Using the launcher
+
+The steps above put this emulator on the board by itself. The launcher is a separate program that keeps up to seven emulators on the board, with a menu to choose one. **If the board has the launcher, don't use esptool for `apple-macintosh-lc-board.bin`, as it replaces the launcher.** Do this instead :
+
+1. If the board hasn't got the launcher yet, download `loader-board.bin` from https://github.com/esp32-systems/loader/releases/latest and put it on the board with esptool, at address 0. It replaces what is on the board now. The SD card isn't changed.
+2. Get to the launcher's menu : hold Shift while the board is switched on, or press Shift-Pause while an emulator runs.
+3. Hold Ctrl and press a number from 1 to 7, for the slot to use.
+4. Choose **Apple Macintosh LC** in the list, and press Return. If it says GitHub, it is fetched from there, which needs a network cable in the board. Without one, first copy `apple-macintosh-lc-board.bin` to the folder `/systems/binaries` on the SD card.
+5. Press the slot's number to run it. It then starts by itself whenever the board is switched on, until you run another.
+
+What this emulator needs on the SD card is the same either way. To update it, press Tab in the launcher's list : that fetches newer versions, and puts them in their slots. The launcher's own guide is at https://github.com/esp32-systems/loader/blob/main/documents/usage.md
+
 ### Adding the ROM and a disk
 
 1. Put the board's SD card in your PC.
@@ -33,7 +45,7 @@ If you build it yourself, the file is `source/maclc/build/board/p4/firmware.fact
 3. Copy the ROM into the `apple-macintosh-lc` folder. It must be called `350eacf0.rom`.
 4. Copy your disk images into the `apple-macintosh-lc` folder.
 5. Put the card back in the board and restart it. If the ROM is missing or is the wrong size, the screen says so.
-6. Press Print Screen for the menu, choose "Hard disk 0" and then your disk. Then choose "Off and on again".
+6. Press Ctrl-F11 for the menu, choose "Hard disk 0" and then your disk. Then choose "Off and on again".
 
 It remembers the disk from then on.
 
@@ -62,7 +74,7 @@ There is nothing to install: the emulator runs from its own folder.
 1. Unpack the Windows download into a folder, such as `C:\maclc`. Keep `maclc.exe` and `SDL3.dll` together.
 2. In that folder, create a folder called `systems`, inside that one called `roms`, and inside that one called `apple-macintosh-lc`.
 3. Copy the ROM into the `apple-macintosh-lc` folder with the name `350eacf0.rom`, and your disk images into `apple-macintosh-lc`.
-4. Double-click `maclc.exe`. Press Print Screen for the menu, and choose the disk.
+4. Double-click `maclc.exe`. Press Ctrl-F11 for the menu, and choose the disk.
 
 ## Installing it on Linux
 
